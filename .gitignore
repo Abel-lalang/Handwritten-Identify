@@ -19,5 +19,9 @@ Thumbs.db
 .vscode/
 .idea/
 
+# Course documents (kept locally only)
+*.docx
+Rubrik_ML.pdf
+
 # Streamlit secrets
 .streamlit/secrets.toml
