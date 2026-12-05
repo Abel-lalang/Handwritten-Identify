@@ -11,7 +11,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from src.features import hog_features
-from src.preprocessing import preprocess
+from src.preprocessing import is_signature_like, preprocess
 
 MODEL_PATH = ROOT / "models" / "svm_hog.joblib"
 
@@ -53,6 +53,12 @@ except Exception as exc:
     st.stop()
 
 img = np.array(image, dtype=np.uint8)
+signature_like, reason = is_signature_like(img)
+if not signature_like:
+    st.error("Gambar ini sepertinya bukan tanda tangan.")
+    st.caption(f"{reason} Unggah foto tanda tangan dengan latar putih.")
+    st.stop()
+
 processed = preprocess(img)
 features = hog_features(np.stack([processed]))
 scaled = scaler.transform(features)

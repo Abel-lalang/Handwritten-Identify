@@ -9,6 +9,24 @@ import numpy as np
 IMG_SIZE = (128, 96)  # (width, height), kelipatan 8 untuk HOG
 
 
+def is_signature_like(img: np.ndarray) -> tuple[bool, str]:
+    """Cek kasar apakah gambar terlihat seperti tanda tangan di kertas putih."""
+    gray = cv2.cvtColor(img, cv2.COLOR_RGB2GRAY) if img.ndim == 3 else img
+    hsv = cv2.cvtColor(img, cv2.COLOR_RGB2HSV) if img.ndim == 3 else None
+
+    white = float((gray > 200).mean())
+    dark = float((gray < 100).mean())
+    colored = float((hsv[:, :, 1] > 80).mean()) if hsv is not None else 0.0
+
+    if white < 0.60:
+        return False, "Latar gambar tidak didominasi kertas putih."
+    if colored > 0.10:
+        return False, "Gambar berwarna, bukan tanda tangan hitam di atas putih."
+    if dark > 0.30:
+        return False, "Terlalu banyak area gelap untuk sebuah tanda tangan."
+    return True, ""
+
+
 def preprocess(img: np.ndarray, size: tuple[int, int] = IMG_SIZE) -> np.ndarray:
     gray = cv2.cvtColor(img, cv2.COLOR_RGB2GRAY) if img.ndim == 3 else img.copy()
 
