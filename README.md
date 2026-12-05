@@ -29,11 +29,11 @@ Target proposal: accuracy dan macro F1 minimal `0.80` pada data uji.
 | Langkah | File | Status | Keterangan |
 |---|---|---|---|
 | 1. Data loader | `src/data_loader.py` | Selesai | 100 citra latih, 20 citra uji |
-| 1b. EDA | `main.ipynb` | Selesai | Statistik, visualisasi, contoh preprocessing |
+| 1b. EDA | `notebooks/identifikasi_pemilik_tanda_tangan.ipynb` | Selesai | Statistik, visualisasi, contoh preprocessing |
 | 2. Preprocessing | `src/preprocessing.py` | Selesai | Crop, resize, normalisasi, augmentasi |
 | 3. Ekstraksi fitur | `src/features.py` | Selesai | HOG, 5940 dimensi |
-| 4. Training dan CV | `main.ipynb` | Selesai | Tuning SVM, model pembanding, artefak model |
-| 5. Evaluasi uji | `main.ipynb` | Selesai | Metrik, classification report, confusion matrix |
+| 4. Training dan CV | `notebooks/identifikasi_pemilik_tanda_tangan.ipynb` | Selesai | Tuning SVM, model pembanding, artefak model |
+| 5. Evaluasi uji | `notebooks/identifikasi_pemilik_tanda_tangan.ipynb` | Selesai | Metrik, classification report, confusion matrix |
 | 6. Client Streamlit | `app/streamlit_app.py` | Selesai | Upload citra, prediksi kelas, dan confidence |
 | 7. Laporan dan slide | `Laporan Akhir ML.docx` | Perlu diperbarui | Masukkan angka hasil notebook |
 
@@ -45,7 +45,8 @@ Target proposal: accuracy dan macro F1 minimal `0.80` pada data uji.
 ├── dataset/                            # Hasil ekstraksi, tidak di-commit
 │   ├── CSV files/{Train,Test}/         # Label image_name dan label
 │   └── {Train,Test}/Person{A..E}/      # Citra PNG
-├── main.ipynb                          # Colab: EDA, training, evaluasi
+├── notebooks/
+│   └── identifikasi_pemilik_tanda_tangan.ipynb  # EDA, training, evaluasi
 ├── src/
 │   ├── data_loader.py                  # load_metadata, read_rgb
 │   ├── eda.py                          # Fungsi run_eda
@@ -82,7 +83,7 @@ unzip -q -o archive.zip -d dataset
 jupyter notebook
 ```
 
-Buka `main.ipynb`, lalu jalankan sel dari atas ke bawah. Notebook ini berdiri sendiri. Semua fungsi ditulis di dalam notebook. Tidak ada import dari folder src. Urutan bagian mengikuti file Word dan rubrik penilaian. Notebook ini menghasilkan:
+Buka `notebooks/identifikasi_pemilik_tanda_tangan.ipynb`, lalu jalankan sel dari atas ke bawah. Notebook ini berdiri sendiri. Semua fungsi ditulis di dalam notebook. Tidak ada import dari folder src. Urutan bagian mengikuti file Word dan rubrik penilaian. Notebook ini menghasilkan:
 
 - `reports/figures/eda_samples_per_class.png`
 - `reports/figures/eda_class_and_dimensions.png`
@@ -206,9 +207,9 @@ Format commit: `feat:`, `fix:`, `docs:`, atau `chore:`.
 | Kriteria | Bobot | Bukti di repo |
 |---|---:|---|
 | Dataset | 4 | `README.md` bagian 7, `archive.zip`, tabel jumlah citra |
-| EDA | 5 | `main.ipynb`, tiga grafik di `reports/figures/` |
+| EDA | 5 | `notebooks/identifikasi_pemilik_tanda_tangan.ipynb`, tiga grafik di `reports/figures/` |
 | Preprocessing | 5 | `src/preprocessing.py`, `preprocessing_before_after.png` |
-| Training dan Testing | 6 | `main.ipynb`, `cv_results.csv`, `confusion_matrix.png` |
+| Training dan Testing | 6 | `notebooks/identifikasi_pemilik_tanda_tangan.ipynb`, `cv_results.csv`, `confusion_matrix.png` |
 | Laporan dan Presentasi | 5 | Laporan akhir, slide, demo Streamlit |
 
 ## 11. Troubleshooting
