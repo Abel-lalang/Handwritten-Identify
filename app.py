@@ -87,3 +87,5 @@ with st.expander("Detail model"):
     st.write("Model:", MODEL_PATH.relative_to(ROOT))
 
 st.caption("Model hanya berlaku untuk lima pemilik pada dataset ini.")
+
+#halo test
