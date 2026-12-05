@@ -10,16 +10,19 @@ __pycache__/
 *.egg-info/
 .pytest_cache/
 
-# Extracted dataset (archive.zip is kept as source)
+# Jupyter
+.ipynb_checkpoints/
+
+# Dataset hasil unduhan (tidak di-commit)
 dataset/
 
-# OS & Editor files
+# OS & editor
 .DS_Store
 Thumbs.db
 .vscode/
 .idea/
 
-# Course documents (kept locally only)
+# Dokumen lokal
 *.docx
 Rubrik_ML.pdf
 
