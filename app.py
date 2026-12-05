@@ -86,4 +86,5 @@ with st.expander("Detail model"):
     st.write("Classifier:", type(model).__name__)
     st.write("Model:", MODEL_PATH.relative_to(ROOT))
 
+#menampilkan tulisan
 st.caption("Model hanya berlaku untuk lima pemilik pada dataset ini.")
