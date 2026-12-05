@@ -7,4 +7,5 @@ Pillow
 matplotlib
 seaborn
 joblib
+kagglehub
 streamlit
